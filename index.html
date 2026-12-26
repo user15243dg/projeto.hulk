@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/>
+  <title>
+   Hulk Hamburgueria | Rod&iacute;zio de mini hamb&uacute;rguer em Presidente Prudente
+  </title>
+  <meta content="Site da Hulk Hamburgueria em Presidente Prudente, com rod&iacute;zio de mini hamb&uacute;rgueres, card&aacute;pio por categorias, perguntas frequentes, endere&ccedil;o e contato por WhatsApp." name="claude:search"/>
+  <meta content="Rod&iacute;zio de mini hamb&uacute;rgueres salgados e doces, &aacute;rea kids e delivery em Presidente Prudente, SP. Rua Jos&eacute; Fedato, 233. Fale pelo WhatsApp." name="description"/>
+  <meta content="website" property="og:type"/>
+  <meta content="pt_BR" property="og:locale"/>
+  <meta content="Hulk Hamburgueria: rod&iacute;zio de mini hamb&uacute;rgueres" property="og:title"/>
+  <meta content="Muitos sabores na mesma mesa, em Presidente Prudente." property="og:description"/>
+  <script type="application/ld+json">
+   {"@context":"https://schema.org","@type":"Restaurant","name":"Hulk Hamburgueria","servesCuisine":"Hambúrguer","telephone":"+55-18-99600-3966","address":{"@type":"PostalAddress","streetAddress":"Rua José Fedato, 233","addressLocality":"Presidente Prudente","addressRegion":"SP","postalCode":"19020-810","addressCountry":"BR"},"sameAs":["https://www.instagram.com/hulk_hamburgueriapp/"]}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito+Sans:opsz,wght@6..12,400;6..12,800&amp;display=swap" rel="stylesheet"/>
+  <style>
+   :root {
+  --bg:#f5faec;
+  --tx:#17301f;
+  --verde:#17663a;
+  --lima:#c4ee45;
+  --roxo:#512683;
+  --queijo:#ffbe24;
+  --tomate:#c93a22;
+  --escuro:#17301f;
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media(prefers-color-scheme:dark) {
+
+  :root:not([data-theme=light]) {
+    --bg:#102217;
+    --tx:#eef7e4;
+    color-scheme:dark;
+  }
+}
+
+:root[data-theme=dark] {
+  --bg:#102217;
+  --tx:#eef7e4;
+  color-scheme:dark;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);
+}
+
+body {
+  background:var(--bg);
+  color:var(--tx);
+  font:1.05rem/1.6 "Nunito Sans",system-ui,sans-serif;
+}
+
+h1,h2,h3 {
+  font-family:"Lilita One",Impact,sans-serif;
+  font-weight:400;
+  line-height:1.05;
+}
+
+h1 {
+  font-size:clamp(2.7rem,7.5vw,5.6rem);
+}
+
+h2 {
+  font-size:clamp(2rem,4.5vw,3.3rem);
+  margin-bottom:18px;
+}
+
+h3 {
+  font-size:1.5rem;
+}
+
+a {
+  color:inherit;
+}
+
+.w {
+  width:min(1100px,100% - 40px);
+  margin:auto;
+}
+
+section {
+  padding:72px 0;
+}
+
+header {
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:9;
+  background:var(--escuro);
+  color:#fff;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  background:var(--escuro);
+  z-index:10;
+}
+
+header .w {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 0;
+}
+
+.logo {
+  font:1.6rem "Lilita One",Impact,sans-serif;
+  color:var(--lima);
+  text-decoration:none;
+}
+
+nav {
+  display:flex;
+  gap:22px;
+}
+
+nav a {
+  text-decoration:none;
+  font-weight:800;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 24px;
+  border-radius:12px;
+  background:var(--queijo);
+  color:#17301f;
+  font-weight:800;
+  text-decoration:none;
+  border:0;
+  box-shadow:0 5px 0 #0004;
+}
+
+.btn:hover {
+  transform:translateY(2px);
+  box-shadow:0 3px 0 #0004;
+}
+
+:focus-visible {
+  outline:3px solid #ff8a00;
+  outline-offset:3px;
+}
+
+.hero {
+  background:var(--verde);
+  color:#fff;
+  overflow:hidden;
+}
+
+.hero .w,.duo {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  gap:40px;
+  align-items:center;
+}
+
+.hero p {
+  max-width:46ch;
+  margin:20px 0 28px;
+  font-size:1.2rem;
+}
+
+.acoes {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.linha {
+  background:none;
+  color:inherit;
+  border:2px solid;
+  box-shadow:none;
+}
+
+.roda {
+  position:relative;
+  width:min(380px,82vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--lima);
+  margin:auto;
+  border:12px solid #fff;
+}
+
+.gira {
+  position:absolute;
+  inset:0;
+  animation:g 40s linear infinite;
+}
+
+@keyframes g {
+
+  to {
+    transform:rotate(360deg);
+  }
+}
+
+.b {
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:27%;
+  margin:-12% 0 0 -13.5%;
+  transform:rotate(var(--a)) translateY(-122%);
+}
+
+.b i {
+  display:block;
+  height:11px;
+  border-radius:5px;
+  margin-top:-2px;
+}
+
+.b i:nth-child(1) {
+  height:34px;
+  background:#e89a35;
+  border-radius:50px 50px 6px 6px;
+}
+
+.b i:nth-child(2) {
+  background:#3fa03a;
+}
+
+.b i:nth-child(3) {
+  background:var(--queijo);
+}
+
+.b i:nth-child(4) {
+  background:#6b351c;
+  height:17px;
+}
+
+.b i:nth-child(5) {
+  height:18px;
+  background:#e89a35;
+  border-radius:5px 5px 18px 18px;
+}
+
+.centro {
+  position:absolute;
+  inset:36%;
+  border-radius:50%;
+  background:var(--roxo);
+  display:grid;
+  place-items:center;
+  font:clamp(1.2rem,4vw,1.6rem)/1 "Lilita One",Impact,sans-serif;
+  text-align:center;
+}
+
+.faixa {
+  background:var(--queijo);
+  color:#17301f;
+  font-weight:800;
+}
+
+.faixa ul {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:10px 30px;
+  padding:18px 0;
+  list-style:none;
+}
+
+ol {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:28px;
+  list-style:none;
+  padding:0;
+  counter-reset:p;
+}
+
+ol li {
+  counter-increment:p;
+  border-top:6px solid var(--verde);
+  padding-top:14px;
+}
+
+ol li::before {
+  content:counter(p);
+  font:3rem "Lilita One",Impact,sans-serif;
+}
+
+.cardapio {
+  background:var(--lima);
+  color:#17301f;
+}
+
+.abas {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:8px 0 26px;
+}
+
+.abas button {
+  font:800 1rem "Nunito Sans",sans-serif;
+  padding:10px 20px;
+  border-radius:40px;
+  border:2px solid #17301f;
+  background:none;
+  color:#17301f;
+  cursor:pointer;
+}
+
+.abas button[aria-pressed=true] {
+  background:#17301f;
+  color:#fff;
+}
+
+#itens {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));
+  gap:0 40px;
+}
+
+.item {
+  display:flex;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:2px dashed #17301f66;
+  align-items:center;
+}
+
+.item img {
+  width:84px;
+  height:84px;
+  object-fit:cover;
+  border-radius:12px;
+}
+
+.item div {
+  flex:1;
+}
+
+.roxo {
+  background:var(--roxo);
+  color:#fff;
+}
+
+.duo h3 {
+  color:var(--lima);
+  margin-top:22px;
+}
+
+.tomate {
+  background:var(--tomate);
+  color:#fff;
+}
+
+.nota {
+  font:clamp(6rem,17vw,11rem)/1 "Lilita One",Impact,sans-serif;
+}
+
+details {
+  border-bottom:2px solid #7a9a6a;
+  padding:16px 0;
+}
+
+summary {
+  font-weight:800;
+  cursor:pointer;
+}
+
+details p {
+  padding-top:8px;
+}
+
+.fim {
+  background:var(--escuro);
+  color:#fff;
+}
+
+.fim address {
+  font-style:normal;
+}
+
+footer {
+  padding:24px 0 90px;
+  font-size:.9rem;
+}
+
+.zap {
+  position:fixed;
+  right:16px;
+  bottom:16px;
+  z-index:8;
+  margin-bottom:env(safe-area-inset-bottom,0px);
+}
+
+@media(max-width:760px) {
+
+  nav {
+    display:none;
+  }
+
+  .hero .w,.duo,ol {
+    grid-template-columns:1fr;
+  }
+
+  section {
+    padding:52px 0;
+  }
+
+  .zap {
+    left:16px;
+    text-align:center;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  * {
+    animation:none!important;
+    scroll-behavior:auto!important;
+  }
+}
+  </style>
+ </head>
+ <body>
+  <header>
+   <div class="w">
+    <a class="logo" href="#inicio">
+     Hulk Hamburgueria
+    </a>
+    <nav aria-label="Principal">
+     <a href="#rodizio">
+      Rod&iacute;zio
+     </a>
+     <a href="#cardapio">
+      Card&aacute;pio
+     </a>
+     <a href="#duvidas">
+      D&uacute;vidas
+     </a>
+     <a href="#contato">
+      Onde estamos
+     </a>
+    </nav>
+   </div>
+  </header>
+  <main>
+   <section class="hero" id="inicio">
+    <div class="w">
+     <div>
+      <h1>
+       Um sabor &eacute; pouco. Venha de rod&iacute;zio.
+      </h1>
+      <p>
+       Mini hamb&uacute;rgueres salgados e doces para experimentar com a fam&iacute;lia e a turma, em Presidente Prudente.
+      </p>
+      <div class="acoes">
+       <a class="btn" data-zap="Ol&aacute;! Quero saber o valor e os dias do rod&iacute;zio de mini hamb&uacute;rgueres.">
+        Consultar rod&iacute;zio no WhatsApp
+       </a>
+       <a class="btn linha" href="#cardapio">
+        Ver card&aacute;pio
+       </a>
+      </div>
+     </div>
+     <div aria-label="Ilustra&ccedil;&atilde;o de uma roda de mini hamb&uacute;rgueres" class="roda" role="img">
+      <div class="gira" id="gira">
+      </div>
+      <div class="centro">
+       Rod&iacute;zio de minis
+      </div>
+     </div>
+    </div>
+   </section>
+   <div class="faixa">
+    <ul class="w">
+     <li>
+      Nota 4,6 no Google
+     </li>
+     <li>
+      &Aacute;rea kids
+     </li>
+     <li>
+      Delivery e retirada
+     </li>
+     <li>
+      Box de rod&iacute;zio para casa
+     </li>
+    </ul>
+   </div>
+   <section id="rodizio">
+    <div class="w">
+     <h2>
+      Como aproveitar o rod&iacute;zio
+     </h2>
+     <ol>
+      <li>
+       <h3>
+        Chame no WhatsApp
+       </h3>
+       <p>
+        Confirme valor, dias, regras e a disponibilidade para o seu grupo.
+       </p>
+      </li>
+      <li>
+       <h3>
+        Venha com fome
+       </h3>
+       <p>
+        O rod&iacute;zio compensa mais para quem gosta de comer bem e provar de tudo.
+       </p>
+      </li>
+      <li>
+       <h3>
+        Prove e repita o favorito
+       </h3>
+       <p>
+        Descubra os sabores salgados e guarde um espa&ccedil;o para os doces.
+       </p>
+      </li>
+     </ol>
+    </div>
+   </section>
+   <section class="cardapio" id="cardapio">
+    <div class="w">
+     <h2>
+      Card&aacute;pio
+     </h2>
+     <p>
+      Sabores e pre&ccedil;os podem mudar. Confirme a disponibilidade no atendimento.
+     </p>
+     <div class="abas" id="abas">
+     </div>
+     <div aria-live="polite" id="itens">
+     </div>
+    </div>
+   </section>
+   <section class="roxo">
+    <div class="w duo">
+     <div>
+      <h2>
+       Mesa cheia, crian&ccedil;a contente
+      </h2>
+      <p>
+       Um ambiente acolhedor para jantar em fam&iacute;lia, reunir os amigos ou comemorar.
+      </p>
+      <h3>
+       &Aacute;rea kids
+      </h3>
+      <p>
+       Um espa&ccedil;o para os pequenos se divertirem.
+      </p>
+      <h3>
+       Acesso para cadeira de rodas
+      </h3>
+      <p>
+       Entrada e estacionamento acess&iacute;veis, conforme a ficha do Google.
+      </p>
+     </div>
+     <div>
+      <h2>
+       Vai fazer anivers&aacute;rio?
+      </h2>
+      <p style="margin-bottom:24px">
+       Conte a data e o n&uacute;mero de pessoas e pergunte sobre as condi&ccedil;&otilde;es para o seu grupo.
+      </p>
+      <a class="btn" data-zap="Ol&aacute;! Quero comemorar um anivers&aacute;rio na Hulk. Data:      N&uacute;mero de pessoas: ">
+       Perguntar sobre anivers&aacute;rio
+      </a>
+     </div>
+    </div>
+   </section>
+   <section class="tomate">
+    <div class="w duo">
+     <div>
+      <h2>
+       O rod&iacute;zio tamb&eacute;m vai at&eacute; o sof&aacute;
+      </h2>
+      <p>
+       Pergunte sobre o box de rod&iacute;zio: tamanhos, sabores, valores e entrega no seu bairro.
+      </p>
+     </div>
+     <div>
+      <a class="btn" data-zap="Ol&aacute;! Quero saber sobre o box de rod&iacute;zio. Meu bairro &eacute;: ">
+       Consultar o box
+      </a>
+     </div>
+    </div>
+   </section>
+   <section>
+    <div class="w duo">
+     <div>
+      <h2>
+       Quem avalia, d&aacute; 4,6 de 5
+      </h2>
+      <p>
+       Registro consultado no Google Maps, com 278 avalia&ccedil;&otilde;es. Variedade, custo-benef&iacute;cio e atendimento simp&aacute;tico est&atilde;o entre os elogios.
+      </p>
+      <p>
+       <a href="https://www.google.com/maps/place/?q=place_id:ChIJcYN5WCL1k5QRtW86hXp44b8" rel="noopener" target="_blank">
+        Ler as avalia&ccedil;&otilde;es no Google
+       </a>
+      </p>
+     </div>
+     <div aria-hidden="true" class="nota">
+      4,6&starf;
+     </div>
+    </div>
+   </section>
+   <section id="duvidas" style="padding-top:0">
+    <div class="w">
+     <h2>
+      Antes de sair de casa
+     </h2>
+     <details>
+      <summary>
+       Quanto custa o rod&iacute;zio?
+      </summary>
+      <p>
+       Consulte o valor atual pelo WhatsApp e pergunte tamb&eacute;m sobre o pre&ccedil;o para crian&ccedil;as.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Quais s&atilde;o os dias e hor&aacute;rios?
+      </summary>
+      <p>
+       O hor&aacute;rio divulgado &eacute; de ter&ccedil;a a domingo, das 19h &agrave;s 23h. Confirme o funcionamento e os dias de rod&iacute;zio antes de ir.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Costuma ter espera?
+      </summary>
+      <p>
+       Em dias movimentados, o atendimento pode demorar mais e o sal&atilde;o ficar cheio. Vale consultar o movimento antes, principalmente com grupos.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Tem sabores doces?
+      </summary>
+      <p>
+       Sim. Clientes mencionam brigadeiro, morango (sensa&ccedil;&atilde;o) e doce de leite com amendoim. Confirme os sabores do dia.
+      </p>
+     </details>
+     <details>
+      <summary>
+       Como como pouco, vale a pena?
+      </summary>
+      <p>
+       Talvez o rod&iacute;zio n&atilde;o compense. Pergunte sobre outras op&ccedil;&otilde;es do card&aacute;pio.
+      </p>
+     </details>
+    </div>
+   </section>
+   <section class="fim" id="contato">
+    <div class="w duo">
+     <div>
+      <h2>
+       Bateu a fome? Fale com a gente.
+      </h2>
+      <p style="margin-bottom:26px">
+       Tire d&uacute;vidas sobre rod&iacute;zio, delivery ou retirada.
+      </p>
+      <a class="btn" data-zap="Ol&aacute;! Vim pelo site e quero mais informa&ccedil;&otilde;es.">
+       Chamar no WhatsApp
+      </a>
+     </div>
+     <div>
+      <address>
+       <h3>
+        Onde estamos
+       </h3>
+       Rua Jos&eacute; Fedato, 233
+       <br/>
+       BNH / Parque S&atilde;o Judas Tadeu
+       <br/>
+       Presidente Prudente, SP, 19020-810
+       <br/>
+       <a href="tel:+5518996003966">
+        (18) 99600-3966
+       </a>
+      </address>
+      <p style="margin:16px 0">
+       Ter&ccedil;a a domingo, 19h &agrave;s 23h
+       <br/>
+       Segunda fechado
+      </p>
+      <p>
+       <a href="https://www.google.com/maps/place/?q=place_id:ChIJcYN5WCL1k5QRtW86hXp44b8" rel="noopener" target="_blank">
+        Abrir rota no Google Maps
+       </a>
+       <br/>
+       <a href="https://www.instagram.com/hulk_hamburgueriapp/" rel="noopener" target="_blank">
+        @hulk_hamburgueriapp no Instagram
+       </a>
+      </p>
+     </div>
+    </div>
+   </section>
+  </main>
+  <footer class="w">
+   Hulk Hamburgueria, Presidente Prudente. Informa&ccedil;&otilde;es sujeitas a confirma&ccedil;&atilde;o.
+  </footer>
+  <a class="btn zap" data-zap="Ol&aacute;! Vim pelo site e quero fazer um pedido.">
+   Pedir pelo WhatsApp
+  </a>
+  <script>
+   /* ===== EDITE O CARDÁPIO AQUI =====
+   Copie uma linha para adicionar um produto.
+   n: nome | d: descrição | p: preço, ex. "R$ 25,00" | f: foto, opcional (endereço da imagem)
+*/
+const CARDAPIO = {
+  "Mini burgers": [
+    { n: "Sabor 1 (adicionar)", d: "Ingredientes do hambúrguer.", p: "" },
+    { n: "Sabor 2 (adicionar)", d: "Ingredientes do hambúrguer.", p: "" },
+  ],
+  Acompanhamentos: [
+    { n: "Batata com cheddar e bacon", d: "Batata coberta com cheddar e bacon.", p: "" },
+    { n: "Anéis de cebola", d: "Para dividir, ou não.", p: "" },
+    { n: "Nuggets", d: "Pedida certeira para as crianças.", p: "" },
+    { n: "Molho verde", d: "Para acompanhar os minis.", p: "" },
+  ],
+  Doces: [
+    { n: "Brigadeiro", d: "Mini doce de brigadeiro.", p: "" },
+    { n: "Morango (sensação)", d: "Mini doce com morango.", p: "" },
+    { n: "Doce de leite com amendoim", d: "Cremoso e crocante.", p: "" },
+  ],
+  Bebidas: [{ n: "Bebida (adicionar)", d: "Tamanho e sabor.", p: "" }],
+};
+
+document.querySelectorAll("[data-zap]").forEach((link) => {
+  link.href =
+    "https://wa.me/5518996003966?text=" + encodeURIComponent(link.dataset.zap);
+  link.target = "_blank";
+  link.rel = "noopener";
+});
+
+document.getElementById("gira").innerHTML = [0, 60, 120, 180, 240, 300]
+  .map(
+    (angle) =>
+      `<span class="b" style="--a:${angle}deg"><i></i><i></i><i></i><i></i><i></i></span>`,
+  )
+  .join("");
+
+const abas = document.getElementById("abas");
+const itens = document.getElementById("itens");
+
+function mostrar(categoria) {
+  itens.innerHTML = CARDAPIO[categoria]
+    .map(
+      (item) =>
+        `<article class="item">${item.f ? `<img src="${item.f}" alt="${item.n}" loading="lazy">` : ""}<div><h3>${item.n}</h3><p>${item.d}</p></div><strong>${item.p || "Consulte"}</strong></article>`,
+    )
+    .join("");
+
+  [...abas.children].forEach((botao) => {
+    botao.setAttribute("aria-pressed", botao.textContent === categoria);
+  });
+}
+
+Object.keys(CARDAPIO).forEach((categoria) => {
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.textContent = categoria;
+  botao.onclick = () => mostrar(categoria);
+  abas.append(botao);
+});
+
+mostrar("Mini burgers");
+  </script>
+ </body>
+</html>
